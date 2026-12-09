@@ -548,54 +548,144 @@ flex-direction:column;
 }
 
 /* ==========================================
-   QUESTION PAPERS SEARCH BOX
-========================================== */
 
-.paper-search {
+/* =====================================
+   PREVIOUS QUESTION PAPERS
+===================================== */
+
+.previous-papers-section {
+    padding: 80px 8%;
+    text-align: center;
+    width: 100%;
+}
+
+.previous-papers-section h2 {
+    font-size: 42px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.papers-subtitle {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* SEARCH BOX */
+
+.paper-search-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.paper-search-input {
     display: block;
     width: 100%;
     max-width: 550px;
-    margin: 25px auto 30px;
     padding: 15px 20px;
-
     background: #1e293b;
     color: #ffffff;
-
     border: 1px solid #334155;
     border-radius: 12px;
-
     font-size: 16px;
     outline: none;
-
-    transition: all 0.3s ease;
-
-    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
 }
 
-.paper-search::placeholder {
+.paper-search-input::placeholder {
     color: #94a3b8;
 }
 
-.paper-search:focus {
+.paper-search-input:focus {
     border-color: #60a5fa;
-
-    box-shadow:
-        0 0 0 3px rgba(96,165,250,0.15),
-        0 8px 25px rgba(59,130,246,0.15);
-
-    background: #0f172a;
+    box-shadow: 0 0 0 3px rgba(96,165,250,0.15);
 }
 
-/* MOBILE RESPONSIVE */
+/* PAPER CARDS GRID */
 
-@media(max-width:600px) {
+.paper-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    align-items: stretch;
+}
 
-    .paper-search {
-        width: 95%;
-        padding: 13px 15px;
-        font-size: 14px;
+/* INDIVIDUAL PAPER CARD */
+
+.paper-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    transition: 0.3s ease;
+}
+
+.paper-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.paper-card h3 {
+    color: #60a5fa;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.paper-card p,
+.paper-card span {
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.paper-card button {
+    width: 100%;
+    max-width: 180px;
+    margin-top: auto;
+    padding: 11px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .paper-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .previous-papers-section {
+        padding: 50px 18px;
     }
 
+    .previous-papers-section h2 {
+        font-size: 30px;
+    }
+
+    .paper-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .paper-search-input {
+        font-size: 14px;
+        padding: 13px 15px;
+    }
 }
 
 
