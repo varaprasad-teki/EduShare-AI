@@ -1011,6 +1011,14 @@ flex-direction:column;
         bottom: 15px;
     }
 
+    .paper-card button {
+    margin: 5.0px 0;
+}
+
+.paper-card button + button {
+    margin-top: 5.0px;
+}
+
     #aiChatToggle {
         padding: 13px 18px;
     }
