@@ -1,0 +1,1205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduShare AI | Academic Resource Platform</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* AI ASSISTANT LAUNCHER */
+.ai-launcher {
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:99999;
+}
+#aiChatToggle {
+    border:0;
+    border-radius:40px;
+    padding:15px 23px;
+    background:#173b72;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 20px #0003;
+}
+#aiChatToggle i { margin-right:8px; }
+
+/* CHAT WINDOW */
+.ai-chat-window {
+    position:fixed;
+    right:20px;
+    bottom:90px;
+    width:390px;
+    max-width:calc(100vw - 24px);
+    height:650px;
+    max-height:calc(100vh - 110px);
+    background:white;
+    border-radius:17px;
+    box-shadow:0 8px 35px #0003;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    z-index:99998;
+    font-family:Arial,sans-serif;
+}
+.chat-hidden { display:none !important; }
+
+.ai-header {
+    background:#173b72;
+    color:white;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.ai-profile {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.ai-avatar {
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:white;
+    color:#173b72;
+    display:grid;
+    place-items:center;
+}
+.ai-profile h3 { margin:0; font-size:16px; }
+.ai-profile p { margin:5px 0 0; font-size:11px; color:#dce8ff; }
+.ai-header-actions { display:flex; gap:7px; }
+.ai-header-actions button {
+    width:32px;
+    height:32px;
+    border:0;
+    border-radius:50%;
+    background:#ffffff22;
+    color:white;
+    cursor:pointer;
+}
+
+/* COLLAPSIBLE AI FEATURE MENU */
+.ai-feature-menu {
+    padding:12px;
+    background:#fff;
+    border-bottom:1px solid #e5eaf2;
+}
+
+#aiToolsToggle {
+    width:100%;
+    padding:12px 14px;
+    border:0;
+    border-radius:9px;
+    background:#173b72;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+}
+
+#aiToolsToggle i {
+    margin-right:5px;
+}
+
+#aiToolsMenu {
+    display:none;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+    margin-top:9px;
+}
+
+#aiToolsMenu.show {
+    display:grid;
+}
+
+.ai-feature-btn {
+    min-height:45px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px;
+    border:1px solid #dce5f2;
+    border-radius:9px;
+    background:#f5f8ff;
+    color:#173b72;
+    font-size:11px;
+    text-align:left;
+    cursor:pointer;
+}
+
+.ai-feature-btn i { font-size:15px; }
+
+.ai-feature-btn:hover,
+.ai-feature-btn.active {
+    background:#173b72;
+    color:white;
+}
+
+.ai-feature-btn:last-child {
+    grid-column:1/-1;
+}
+
+#selectedAIFeature {
+    margin:9px 0 0;
+    color:#666;
+    font-size:11px;
+}
+
+/* PDF INPUT */
+.ai-pdf-area {
+    padding:10px 12px;
+    background:#f5f8ff;
+    border-bottom:1px solid #e5eaf2;
+}
+.ai-pdf-area label {
+    display:block;
+    color:#173b72;
+    font-weight:bold;
+    font-size:12px;
+    margin-bottom:7px;
+}
+.ai-pdf-area input {
+    width:100%;
+    font-size:12px;
+}
+.ai-pdf-area small {
+    display:block;
+    margin-top:5px;
+    color:#777;
+}
+.ai-pdf-hidden { display:none; }
+
+/* MESSAGES */
+.ai-chat-messages {
+    flex:1;
+    overflow-y:auto;
+    padding:13px;
+    background:#f5f7fb;
+}
+.ai-welcome {
+    text-align:center;
+    padding:10px;
+}
+.ai-welcome i {
+    font-size:30px;
+    color:#173b72;
+}
+.ai-welcome h3 {
+    color:#173b72;
+    margin:8px 0;
+}
+.ai-welcome p {
+    color:#666;
+    font-size:12px;
+    line-height:1.5;
+}
+.ai-message {
+    display:flex;
+    gap:8px;
+    margin:12px 0;
+    align-items:flex-start;
+}
+.ai-message.user { flex-direction:row-reverse; }
+.message-avatar {
+    width:29px;
+    height:29px;
+    min-width:29px;
+    border-radius:50%;
+    background:#173b72;
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:12px;
+}
+.ai-message.user .message-avatar { background:#2874d0; }
+.message-content {
+    max-width:84%;
+    padding:11px 13px;
+    border-radius:12px;
+    background:white;
+    color:#222;
+    font-size:13px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+.ai-message.user .message-content {
+    background:#173b72;
+    color:white;
+}
+
+/* INPUT */
+.ai-chat-input-area {
+    display:flex;
+    gap:8px;
+    padding:11px;
+    background:white;
+    border-top:1px solid #eee;
+}
+.ai-chat-input-area textarea {
+    flex:1;
+    min-width:0;
+    resize:none;
+    padding:11px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-family:Arial;
+    outline:none;
+}
+#aiSendButton {
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    background:#173b72;
+    color:white;
+    cursor:pointer;
+}
+#aiSendButton:disabled { opacity:.5; }
+.ai-footer {
+    padding:7px;
+    text-align:center;
+    color:#888;
+    background:white;
+    font-size:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:480px) {
+    .ai-chat-window {
+        right:8px;
+        bottom:82px;
+        width:calc(100vw - 16px);
+        height:calc(100vh - 100px);
+    }
+    .ai-launcher { right:14px; bottom:14px; }
+}
+
+.pdf-attachment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #252b3b;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    max-width: 220px;
+}
+
+.pdf-attachment .fa-file-pdf {
+    color: #ff5555;
+    font-size: 22px;
+}
+
+#pdfFileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+#removePdf {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* CHAT INPUT ALIGNMENT */
+.ai-chat-input-area {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* PDF ATTACHMENT */
+#pdfAttachment {
+    width: 100%;
+}
+
+.pdf-attachment {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 220px;
+    margin: 0;
+    padding: 8px 12px;
+    box-sizing: border-box;
+}
+
+/* CHAT FORM */
+#aiChatForm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+}
+
+#aiChatInput {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+}
+
+#aiSendButton {
+    flex-shrink: 0;
+}
+
+/* STYLISH LOGIN BUTTON */
+nav a[href="login.html"] {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+nav a[href="login.html"]:hover {
+    background: linear-gradient(135deg, #ffdf00, #ffb700);
+    color: #111 !important;
+    border-radius: 25px;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.35);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>EduShare AI</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#notes">Notes</a>
+        <a href="#categories">Categories</a>
+        <a href="#papers">Papers</a>
+        <a href="#about">About</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>India's Smart Academic Resource Platform</h1>
+        <p>
+            Find Notes, Previous Papers, Study Materials
+            and Academic Resources in Seconds.
+        </p>
+
+        <div class="buttons">
+            <a href="#notes" class="btn-primary">Browse Notes</a>
+            <a href="#papers" class="btn-secondary">Question Papers</a>
+            <a href="login.html?role=student" class="btn-upload">
+                <i class="fas fa-cloud-upload-alt"></i>
+                Upload Your Files
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- LIVE STATISTICS -->
+<section class="stats">
+    <div class="card">
+        <h2 id="stat-approved-notes">Loading...</h2>
+        <p>Approved Notes</p>
+    </div>
+    <div class="card">
+        <h2 id="stat-students">Loading...</h2>
+        <p>Registered Students</p>
+    </div>
+    <div class="card">
+        <h2 id="stat-total-uploads">Loading...</h2>
+        <p>Total Uploads</p>
+    </div>
+    <div class="card">
+        <h2 id="stat-pending-notes">Loading...</h2>
+        <p>Pending Notes</p>
+    </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="notes">
+    <h1>Notes Library</h1>
+    <div class="search-box">
+        <input id="search-input" type="text" placeholder="Search Notes...">
+    </div>
+    <div class="notes-container">
+        <p>Loading notes...</p>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="subjects">
+    <h2>Browse Categories</h2>
+    <div class="subject-grid">
+        <div class="subject-card">Programming</div>
+        <div class="subject-card">Mathematics</div>
+        <div class="subject-card">Physics</div>
+        <div class="subject-card">Chemistry</div>
+        <div class="subject-card">Question Papers</div>
+        <div class="subject-card">Mini Projects</div>
+    </div>
+</section>
+
+<!-- QUESTION PAPERS -->
+<section id="papers" class="paper-search">
+    <h2>Previous Question Papers</h2>
+    <input
+        type="search"
+        id="paper-search-input"
+        class="paper-search"
+        placeholder="Search question papers..."
+    >
+    <div id="paper-grid" class="paper-grid">
+        <p>Loading approved question papers...</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2>About EduShare AI</h2>
+    <p>
+        EduShare AI is a student-focused academic platform
+        designed to simplify learning through organized notes,
+        previous question papers and academic resources.
+    </p>
+    <p>
+        Our mission is to help students learn smarter,
+        save time and improve academic performance.
+    </p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Ready To Start Learning?</h2>
+    <p>Browse Notes, Question Papers and Study Resources Now.</p>
+    <a href="#notes" class="btn-primary">Explore Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>EduShare AI</h3>
+    <p>The Smart Academic Resource Sharing Platform for Students.</p>
+    <br>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<!-- FLOATING AI BUTTON -->
+<div class="ai-launcher">
+    <button id="aiChatToggle" type="button">
+        <i class="fas fa-robot"></i> Ask AI
+    </button>
+</div>
+
+<!-- AI ASSISTANT WINDOW -->
+<div class="ai-chat-window chat-hidden" id="aiChatWindow">
+
+    <div class="ai-header">
+        <div class="ai-profile">
+            <div class="ai-avatar">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h3>EduShare AI</h3>
+                <p>● Your Learning Assistant</p>
+            </div>
+        </div>
+
+        <div class="ai-header-actions">
+            <button type="button" id="aiNewChat" title="New Chat">
+                <i class="fas fa-plus"></i>
+            </button>
+            <button type="button" id="aiChatClose" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- COLLAPSIBLE AI LEARNING TOOLS -->
+    <div class="ai-feature-menu">
+
+        <button type="button" id="aiToolsToggle">
+            <span>
+                <i class="fas fa-wand-magic-sparkles"></i>
+                AI Learning Tools
+            </span>
+            <i class="fas fa-chevron-down" id="aiToolsArrow"></i>
+        </button>
+
+        <div id="aiToolsMenu">
+
+            <button class="ai-feature-btn" type="button" data-feature="summarizer">
+                <i class="fas fa-file-pdf"></i>
+                <span>Notes Summarizer</span>
+            </button>
+
+            <button class="ai-feature-btn" type="button" data-feature="quiz">
+                <i class="fas fa-circle-question"></i>
+                <span>Quiz Generator</span>
+            </button>
+
+            <button class="ai-feature-btn" type="button" data-feature="pdf">
+                <i class="fas fa-comments"></i>
+                <span>Ask Questions from PDF</span>
+            </button>
+
+            <button class="ai-feature-btn" type="button" data-feature="flashcards">
+                <i class="fas fa-layer-group"></i>
+                <span>AI Flashcards</span>
+            </button>
+
+            <button class="ai-feature-btn" type="button" data-feature="planner">
+                <i class="fas fa-calendar-check"></i>
+                <span>AI Study Planner</span>
+            </button>
+
+        </div>
+
+        <p id="selectedAIFeature">Mode: Normal AI Chat</p>
+
+    </div>
+
+    <!-- PDF INPUT -->
+    <div class="ai-pdf-area ai-pdf-hidden" id="aiPdfArea">
+        <label for="aiPdfInput">
+            <i class="fas fa-file-pdf"></i>
+            Select your study PDF
+        </label>
+        <input
+            type="file"
+            id="aiPdfInput"
+            accept=".pdf,application/pdf"
+        >
+        <small id="aiPdfStatus">PDF maximum size: 4 MB.</small>
+    </div>
+
+    <!-- CHAT MESSAGES -->
+    <div class="ai-chat-messages" id="aiChatMessages">
+
+        <div class="ai-welcome">
+            <i class="fas fa-robot"></i>
+            <h3>Hello, Student! 👋</h3>
+            <p>
+                Welcome to EduShare AI. Choose an AI tool above
+                or ask your academic questions below.
+            </p>
+        </div>
+
+        <div class="ai-message assistant">
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+                Hi! I'm your EduShare AI Assistant.
+                How can I help you today?
+            </div>
+        </div>
+
+    </div>
+
+   <!-- CHAT INPUT -->
+<div class="ai-chat-input-area">
+
+    <!-- Selected PDF Attachment -->
+    <div id="pdfAttachment" style="display:none;">
+        <div class="pdf-attachment">
+            <i class="fas fa-file-pdf"></i>
+            <span id="pdfFileName"></span>
+            <button type="button" id="removePdf">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <form id="aiChatForm">
+        <textarea
+            id="aiChatInput"
+            rows="1"
+            maxlength="4000"
+            placeholder="Ask anything..."
+        ></textarea>
+
+        <button type="submit" id="aiSendButton">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </form>
+
+</div>
+
+<div class="ai-footer">
+    EduShare AI • Your Smart Learning Partner
+</div>
+
+<!-- SUPABASE AND EXISTING WEBSITE SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+<!-- AI ASSISTANT JAVASCRIPT -->
+<script>
+"use strict";
+
+/* SUPABASE EDGE FUNCTION */
+
+const AI_FUNCTION_URL =
+"https://bijhezzkkvwatmakcnfq.supabase.co/functions/v1/ai-assistant";
+
+const AI_SUPABASE_KEY =
+"sb_publishable_cJgLaumFHF-DdpkPm-xFjA_X0cYDC8-";
+
+/* ELEMENTS */
+
+const chatWindow = document.getElementById("aiChatWindow");
+const chatToggle = document.getElementById("aiChatToggle");
+const chatClose = document.getElementById("aiChatClose");
+const newChatButton = document.getElementById("aiNewChat");
+
+const toolsToggle = document.getElementById("aiToolsToggle");
+const toolsMenu = document.getElementById("aiToolsMenu");
+const toolsArrow = document.getElementById("aiToolsArrow");
+
+const chatForm = document.getElementById("aiChatForm");
+const chatInput = document.getElementById("aiChatInput");
+const chatMessages = document.getElementById("aiChatMessages");
+const sendButton = document.getElementById("aiSendButton");
+
+const pdfInput = document.getElementById("aiPdfInput");
+const pdfArea = document.getElementById("aiPdfArea");
+const pdfStatus = document.getElementById("aiPdfStatus");
+
+const selectedFeatureText =
+document.getElementById("selectedAIFeature");
+
+/* STATE */
+
+let selectedAIFeature = "chat";
+let conversationHistory = [];
+let isSending = false;
+
+const featureNames = {
+    chat: "Normal AI Chat",
+    summarizer: "Notes Summarizer",
+    quiz: "Quiz Generator",
+    pdf: "Ask Questions from PDF",
+    flashcards: "AI Flashcards",
+    planner: "AI Study Planner"
+};
+
+/* ONLY THESE THREE FEATURES REQUIRE PDF */
+
+const pdfFeatures = [
+    "summarizer",
+    "pdf",
+    "flashcards"
+];
+
+/* OPEN CHAT */
+
+chatToggle.addEventListener("click", () => {
+    chatWindow.classList.remove("chat-hidden");
+    chatInput.focus();
+});
+
+/* CLOSE CHAT */
+
+chatClose.addEventListener("click", () => {
+    chatWindow.classList.add("chat-hidden");
+});
+
+/* COLLAPSIBLE MENU */
+
+toolsToggle.addEventListener("click", () => {
+
+    toolsMenu.classList.toggle("show");
+
+    const isOpen = toolsMenu.classList.contains("show");
+
+    toolsArrow.className = isOpen
+        ? "fas fa-chevron-up"
+        : "fas fa-chevron-down";
+
+});
+
+/* FEATURE SELECTION */
+
+document.querySelectorAll(".ai-feature-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedAIFeature = button.dataset.feature;
+
+        document.querySelectorAll(".ai-feature-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedFeatureText.textContent =
+            "Mode: " + featureNames[selectedAIFeature];
+
+        /* Close menu after selection */
+
+        toolsMenu.classList.remove("show");
+        toolsArrow.className = "fas fa-chevron-down";
+
+        /* Clear previous PDF */
+
+        pdfInput.value = "";
+        pdfStatus.textContent = "PDF maximum size: 4 MB.";
+
+        /* Show PDF input only for PDF features */
+
+        if (pdfFeatures.includes(selectedAIFeature)) {
+            pdfArea.classList.remove("ai-pdf-hidden");
+        } else {
+            pdfArea.classList.add("ai-pdf-hidden");
+        }
+
+        /* Input placeholders */
+
+        const placeholders = {
+            chat: "Ask your academic question...",
+            summarizer: "Optional: Enter summary instructions...",
+            quiz: "Enter a topic for your quiz...",
+            pdf: "Ask a question about your uploaded PDF...",
+            flashcards: "Optional: Enter flashcard instructions...",
+            planner: "Enter subjects, exam date and daily study hours..."
+        };
+
+        chatInput.placeholder =
+            placeholders[selectedAIFeature];
+
+        chatInput.focus();
+
+    });
+
+});
+
+
+
+
+/* PDF VALIDATION */
+/* PDF VALIDATION */
+pdfInput.addEventListener("change", () => {
+
+    const file = pdfInput.files[0];
+
+    if (!file) return;
+
+    if (file.type !== "application/pdf") {
+        alert("Please select a PDF file.");
+        pdfInput.value = "";
+        return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+        alert("PDF must be below 4 MB.");
+        pdfInput.value = "";
+        return;
+    }
+
+    // Show PDF attachment near chat input
+    document.getElementById("pdfAttachment").style.display = "block";
+    document.getElementById("pdfFileName").textContent = file.name;
+
+    // Hide PDF selection area
+    pdfArea.style.display = "none";
+
+    // Close AI Learning Tools menu
+    toolsMenu.classList.remove("show");
+    toolsArrow.className = "fas fa-chevron-down";
+
+});
+
+
+/* REMOVE PDF */
+document.getElementById("removePdf").addEventListener("click", () => {
+
+    pdfInput.value = "";
+
+    document.getElementById("pdfAttachment").style.display = "none";
+    document.getElementById("pdfFileName").textContent = "";
+
+    pdfArea.style.display = "block";
+
+});
+/* ADD CHAT MESSAGE */
+
+function addChatMessage(text, sender) {
+
+    const message = document.createElement("div");
+    message.className = "ai-message " + sender;
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+
+    const icon = document.createElement("i");
+
+    icon.className = sender === "user"
+        ? "fas fa-user"
+        : "fas fa-robot";
+
+    avatar.appendChild(icon);
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = text;
+
+    message.appendChild(avatar);
+    message.appendChild(content);
+
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return content;
+
+}
+
+/* READ PDF */
+
+async function readPDF() {
+
+    const file = pdfInput.files[0];
+
+    if (!pdfFeatures.includes(selectedAIFeature)) {
+        return null;
+    }
+
+    if (!file) {
+        throw new Error("Please select a PDF first.");
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+        throw new Error("PDF must be smaller than 4 MB.");
+    }
+
+    const buffer = await file.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+
+    const signature = new TextDecoder()
+        .decode(bytes.slice(0, 5));
+
+    if (signature !== "%PDF-") {
+        throw new Error("Invalid PDF file.");
+    }
+
+    let binary = "";
+    const chunkSize = 32768;
+
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+
+        const chunk = bytes.subarray(
+            i,
+            Math.min(i + chunkSize, bytes.length)
+        );
+
+        binary += String.fromCharCode(...chunk);
+
+    }
+
+    return {
+        base64: btoa(binary),
+        fileName: file.name,
+        mimeType: "application/pdf"
+    };
+
+}
+
+/* CALL SUPABASE EDGE FUNCTION */
+
+async function callEduShareAI(message, pdf) {
+
+    const payload = {
+        action: selectedAIFeature,
+        message: message,
+        history: conversationHistory.slice(-10)
+    };
+
+    /* Attach PDF only when required */
+
+    if (pdf) {
+        payload.pdfBase64 = pdf.base64;
+        payload.fileName = pdf.fileName;
+        payload.mimeType = pdf.mimeType;
+    }
+
+    const response = await fetch(AI_FUNCTION_URL, {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": AI_SUPABASE_KEY
+        },
+
+        body: JSON.stringify(payload)
+
+    });
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("Invalid response from AI server.");
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.error ||
+            data.details ||
+            data.message ||
+            "AI request failed: " + response.status
+        );
+    }
+
+    const answer =
+        data.answer ||
+        data.reply ||
+        data.response ||
+        data.text;
+
+    if (!answer) {
+        throw new Error(
+            "AI response is empty. Check your Edge Function response format."
+        );
+    }
+
+    return answer;
+
+}
+
+/* SEND MESSAGE */
+
+async function sendAIMessage(message) {
+
+    if (isSending) return;
+
+    isSending = true;
+    sendButton.disabled = true;
+
+    const loading = addChatMessage(
+        "EduShare AI is thinking...",
+        "assistant"
+    );
+
+    try {
+
+        let pdf = null;
+
+        if (pdfFeatures.includes(selectedAIFeature)) {
+            pdf = await readPDF();
+        }
+
+        const answer = await callEduShareAI(message, pdf);
+
+        loading.textContent = answer;
+
+        conversationHistory.push(
+            { role: "user", text: message },
+            { role: "model", text: answer }
+        );
+
+        conversationHistory =
+            conversationHistory.slice(-20);
+
+        chatMessages.scrollTop =
+            chatMessages.scrollHeight;
+
+    } catch (error) {
+
+        loading.textContent = "Error: " + error.message;
+
+        console.error("EduShare AI Error:", error);
+
+    } finally {
+
+        isSending = false;
+        sendButton.disabled = false;
+        chatInput.focus();
+
+    }
+
+}
+
+/* FORM SUBMIT */
+
+chatForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (isSending) return;
+
+    const userMessage = chatInput.value.trim();
+
+    /* Normal Chat requires a question */
+
+    if (
+        selectedAIFeature === "chat" &&
+        !userMessage
+    ) {
+        alert("Please enter your question.");
+        return;
+    }
+
+    /* Quiz requires a topic, not a PDF */
+
+    if (
+        selectedAIFeature === "quiz" &&
+        !userMessage
+    ) {
+        alert("Please enter a topic for the quiz.");
+        return;
+    }
+
+    /* PDF Q&A requires PDF and a question */
+
+    if (
+        selectedAIFeature === "pdf" &&
+        !userMessage
+    ) {
+        alert("Please enter your question about the PDF.");
+        return;
+    }
+
+    /* Planner requires subjects and goals */
+
+    if (
+        selectedAIFeature === "planner" &&
+        !userMessage
+    ) {
+        alert("Please enter your subjects and study goals.");
+        return;
+    }
+
+    /* PDF features require a PDF */
+
+    if (
+        pdfFeatures.includes(selectedAIFeature) &&
+        !pdfInput.files[0]
+    ) {
+        alert("Please select your PDF file.");
+        return;
+    }
+
+    /* Default prompts for PDF-only tools */
+
+    let finalMessage = userMessage;
+
+    if (
+        selectedAIFeature === "summarizer" &&
+        !userMessage
+    ) {
+        finalMessage =
+            "Summarize this PDF into clear study notes with headings, important points, key concepts and a short conclusion.";
+    }
+
+    if (
+        selectedAIFeature === "flashcards" &&
+        !userMessage
+    ) {
+        finalMessage =
+            "Create useful question and answer flashcards from this PDF. Include important concepts.";
+    }
+
+    const displayMessage =
+        userMessage ||
+        "Please process my uploaded PDF.";
+
+    addChatMessage(displayMessage, "user");
+
+    chatInput.value = "";
+
+    await sendAIMessage(finalMessage);
+
+});
+
+/* NEW CHAT */
+
+newChatButton.addEventListener("click", () => {
+
+    if (isSending) return;
+
+    conversationHistory = [];
+
+    selectedAIFeature = "chat";
+
+    selectedFeatureText.textContent =
+        "Mode: Normal AI Chat";
+
+    document.querySelectorAll(".ai-feature-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    toolsMenu.classList.remove("show");
+    toolsArrow.className = "fas fa-chevron-down";
+
+    pdfArea.classList.add("ai-pdf-hidden");
+
+    pdfInput.value = "";
+    pdfStatus.textContent = "PDF maximum size: 4 MB.";
+
+    chatInput.value = "";
+    chatInput.placeholder = "Ask your academic question...";
+
+    chatMessages.innerHTML = "";
+
+    const welcome = document.createElement("div");
+    welcome.className = "ai-welcome";
+
+    welcome.innerHTML = `
+        <i class="fas fa-robot"></i>
+        <h3>Hello, Student! 👋</h3>
+        <p>Welcome to EduShare AI. How can I help you today?</p>
+    `;
+
+    chatMessages.appendChild(welcome);
+
+    addChatMessage(
+        "Hi! I'm your EduShare AI Assistant. How can I help?",
+        "assistant"
+    );
+
+});
+
+/* ENTER TO SEND */
+
+chatInput.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+        event.preventDefault();
+
+        if (!isSending) {
+            chatForm.requestSubmit();
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>

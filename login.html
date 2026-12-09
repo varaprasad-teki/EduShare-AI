@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | EduShare AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #101d3a, #1765a8);
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.logo {
+    text-align: center;
+    font-size: 29px;
+    font-weight: bold;
+    color: #1765a8;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #edf2f7;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: #1765a8;
+    color: white;
+}
+
+.google-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: .3s;
+}
+
+.google-btn:hover {
+    background: #f5f8fc;
+    border-color: #1765a8;
+    transform: translateY(-2px);
+}
+
+.google-icon {
+    font-size: 20px;
+    font-weight: bold;
+    color: #4285F4;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #ddd;
+}
+
+h2 {
+    margin-bottom: 18px;
+    font-size: 21px;
+    color: #222;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #1765a8;
+    box-shadow: 0 0 0 3px rgba(23,101,168,.1);
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #1765a8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    background: #104d83;
+    transform: translateY(-2px);
+}
+
+.main-btn:disabled,
+.google-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 18px;
+    color: #555;
+    font-size: 14px;
+}
+
+.switch-text span {
+    color: #1765a8;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #d33;
+    overflow-wrap: anywhere;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #1765a8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">EduShare AI</div>
+    <p class="subtitle">Welcome to your learning platform</p>
+
+    <div class="tabs">
+        <button id="studentTab" class="active"
+            type="button" onclick="selectRole('student')">
+            Student
+        </button>
+
+        <button id="adminTab"
+            type="button" onclick="selectRole('admin')">
+            Admin
+        </button>
+    </div>
+
+    <!-- GOOGLE LOGIN -->
+    <div id="googleArea">
+        <button class="google-btn" id="googleBtn"
+            type="button" onclick="googleLogin()">
+            <span class="google-icon">G</span>
+            Continue with Google
+        </button>
+
+        <div class="divider">OR CONTINUE WITH EMAIL</div>
+    </div>
+
+    <h2 id="formTitle">Student Signup</h2>
+
+    <div id="nameBox">
+        <input type="text" id="fullName"
+            placeholder="Full Name"
+            autocomplete="name">
+    </div>
+
+    <input type="email" id="email"
+        placeholder="Email Address"
+        autocomplete="email">
+
+    <input type="password" id="password"
+        placeholder="Password"
+        autocomplete="current-password">
+
+    <button class="main-btn" id="submitBtn"
+        type="button" onclick="handleAuth()">
+        Student Signup
+    </button>
+
+    <p class="switch-text" id="switchText">
+        Already have an account?
+        <span onclick="toggleMode()">Login</span>
+    </p>
+
+    <p id="message"></p>
+
+    <a href="intex.html" class="back-link">
+        ← Back to Website
+    </a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// SUPABASE CONNECTION
+
+const supabaseClient = window.supabase.createClient(
+    "https://bijhezzkkvwatmakcnfq.supabase.co",
+    "sb_publishable_cJgLaumFHF-DdpkPm-xFjA_X0cYDC8-"
+);
+
+let selectedRole = "student";
+let isSignup = true;
+
+
+// SELECT ROLE
+
+function selectRole(role) {
+
+    selectedRole = role;
+    isSignup = role === "student";
+
+    document.getElementById("studentTab")
+        .classList.toggle("active", role === "student");
+
+    document.getElementById("adminTab")
+        .classList.toggle("active", role === "admin");
+
+    document.getElementById("googleArea").style.display =
+        role === "student" ? "block" : "none";
+
+    document.getElementById("message").innerText = "";
+
+    updateForm();
+}
+
+
+// SWITCH LOGIN / SIGNUP
+
+function toggleMode() {
+
+    if (selectedRole !== "student") return;
+
+    isSignup = !isSignup;
+    updateForm();
+}
+
+
+function updateForm() {
+
+    document.getElementById("nameBox").style.display =
+        isSignup ? "block" : "none";
+
+    document.getElementById("submitBtn").innerText =
+        isSignup ? "Student Signup" : "Login";
+
+    document.getElementById("switchText").innerHTML =
+        isSignup
+        ? 'Already have an account? <span onclick="toggleMode()">Login</span>'
+        : 'New student? <span onclick="toggleMode()">Create Account</span>';
+
+    document.getElementById("formTitle").innerText =
+        selectedRole === "admin"
+        ? "Admin Login"
+        : isSignup ? "Student Signup" : "Student Login";
+}
+
+
+// GOOGLE LOGIN
+
+async function googleLogin() {
+
+    const message = document.getElementById("message");
+    const button = document.getElementById("googleBtn");
+
+    message.innerText = "";
+    button.disabled = true;
+    button.innerText = "Connecting to Google...";
+
+    try {
+
+        const { error } =
+            await supabaseClient.auth.signInWithOAuth({
+
+                provider: "google",
+
+                options: {
+                    redirectTo:
+                        window.location.origin +
+                        window.location.pathname
+                }
+
+            });
+
+        if (error) throw error;
+
+    } catch (error) {
+
+        message.innerText = error.message;
+        button.disabled = false;
+        button.innerHTML =
+            '<span class="google-icon">G</span> Continue with Google';
+
+    }
+}
+
+
+// CHECK GOOGLE LOGIN CALLBACK
+
+async function checkGoogleLogin() {
+
+    const isCallback =
+        window.location.search.includes("code=") ||
+        window.location.hash.includes("access_token");
+
+    if (!isCallback) return;
+
+    const message = document.getElementById("message");
+
+    message.style.color = "#1765a8";
+    message.innerText = "Verifying Google account...";
+
+    try {
+
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData.session?.user;
+
+        if (!user) {
+            throw new Error("Google login failed. Please try again.");
+        }
+
+        const { data: profile, error } =
+            await supabaseClient
+                .from("profiles")
+                .select("role")
+                .eq("id", user.id)
+                .maybeSingle();
+
+        if (error) throw error;
+
+        if (!profile) {
+            throw new Error(
+                "Student profile not found. Check your Supabase profile trigger."
+            );
+        }
+
+        if (profile.role !== "student") {
+
+            await supabaseClient.auth.signOut();
+
+            throw new Error(
+                "This Google account is not registered as a student."
+            );
+
+        }
+
+        window.location.href = "student-dashboard.html";
+
+    } catch (error) {
+
+        message.style.color = "#d33";
+        message.innerText = error.message;
+
+    }
+}
+
+
+// EMAIL SIGNUP / LOGIN
+
+async function handleAuth() {
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const name = document.getElementById("fullName").value.trim();
+
+    const message = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
+
+    message.innerText = "";
+
+    if (!email || !password) {
+        message.innerText = "Enter email and password.";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.innerText = "Password must be at least 6 characters.";
+        return;
+    }
+
+    if (selectedRole === "student" && isSignup && !name) {
+        message.innerText = "Enter your full name.";
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Please wait...";
+
+    try {
+
+        let user;
+
+        // STUDENT SIGNUP
+
+        if (selectedRole === "student" && isSignup) {
+
+            const { data, error } =
+                await supabaseClient.auth.signUp({
+
+                    email: email,
+                    password: password,
+
+                    options: {
+                        data: {
+                            full_name: name
+                        }
+                    }
+
+                });
+
+            if (error) throw error;
+
+            if (!data.session) {
+                throw new Error(
+                    "No session created. Check whether Confirm email is OFF in Supabase."
+                );
+            }
+
+            user = data.user;
+
+        }
+
+        // LOGIN
+
+        else {
+
+            const { data, error } =
+                await supabaseClient.auth.signInWithPassword({
+
+                    email: email,
+                    password: password
+
+                });
+
+            if (error) throw error;
+
+            user = data.user;
+
+        }
+
+        // CHECK PROFILE
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("role")
+                .eq("id", user.id)
+                .maybeSingle();
+
+        if (profileError || !profile) {
+
+            await supabaseClient.auth.signOut();
+
+            throw new Error(
+                "Profile not found. Check Supabase profiles trigger."
+            );
+
+        }
+
+        // ROLE CHECK
+
+        if (profile.role !== selectedRole) {
+
+            await supabaseClient.auth.signOut();
+
+            throw new Error(
+                "Wrong login type. Please select the correct account."
+            );
+
+        }
+
+        // REDIRECT
+
+        if (profile.role === "student") {
+
+            window.location.href = "student-dashboard.html";
+
+        } else if (profile.role === "admin") {
+
+            window.location.href = "admin-dashboard.html";
+
+        }
+
+    } catch (error) {
+
+        message.innerText = error.message;
+
+    } finally {
+
+        submitBtn.disabled = false;
+        updateForm();
+
+    }
+
+}
+
+
+// DEFAULT PAGE
+
+selectRole("student");
+
+// CHECK GOOGLE CALLBACK
+checkGoogleLogin();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard | EduShare AI</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #111c33;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.logout-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.welcome {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #cbd5e1;
+}
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 20px auto 40px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+    box-shadow: 0 10px 30px rgba(59,130,246,0.15);
+}
+
+.dashboard-card i {
+    font-size: 42px;
+    color: #60a5fa;
+    margin-bottom: 20px;
+}
+
+.dashboard-card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.content-section {
+    display: none;
+    max-width: 850px;
+    margin: 25px auto 50px;
+    padding: 25px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+}
+
+.content-section h2 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #60a5fa;
+}
+
+.form-group input[type="file"] {
+    padding: 10px;
+}
+
+.form-note {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.message {
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.note-card {
+    background: #0f172a;
+    padding: 18px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.note-card h3 {
+    margin-bottom: 10px;
+}
+
+.note-card p {
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.note-card a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.paper-search {
+    width: 100%;
+    padding: 14px 15px;
+    margin: 0 0 20px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.paper-search:focus {
+    border-color: #60a5fa;
+}
+
+.paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.paper-actions button {
+    padding: 9px 16px;
+}
+
+.paper-actions .download-btn {
+    background: #059669;
+}
+
+.paper-actions .download-btn:hover {
+    background: #047857;
+}
+
+.paper-message {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.pending {
+    color: #fbbf24 !important;
+}
+
+.approved {
+    color: #4ade80 !important;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    border-top: 1px solid #334155;
+}
+
+@media(max-width:600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .dashboard-container {
+        padding: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+        EduShare AI
+    </div>
+
+    <button class="logout-btn" onclick="logoutStudent()">
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+    </button>
+
+</header>
+
+
+<section class="welcome">
+
+    <h1>Welcome Student 🎓</h1>
+
+    <p>Your learning journey starts here.</p>
+
+</section>
+
+
+<!-- DASHBOARD CARDS -->
+
+<section class="dashboard-container">
+
+    <div class="dashboard-card">
+
+        <i class="fas fa-book-open"></i>
+
+        <h2>Study Materials</h2>
+
+        <p>
+            Explore approved notes and study resources.
+        </p>
+
+        <button onclick="window.location.href='intex.html#notes'">
+            View Notes
+        </button>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <i class="fas fa-cloud-upload-alt"></i>
+
+        <h2>Upload Notes</h2>
+
+        <p>
+            Share your academic notes with students.
+        </p>
+
+        <button onclick="showUploadForm('notes')">
+            Upload Notes
+        </button>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <i class="fas fa-file-pdf"></i>
+
+        <h2>Upload Question Papers</h2>
+
+        <p>
+            Share previous exam and model question papers.
+        </p>
+
+        <button onclick="showUploadForm('papers')">
+            Upload Papers
+        </button>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <i class="fas fa-file-circle-question"></i>
+
+        <h2>Previous Question Papers</h2>
+
+        <p>
+            Search and access approved question papers.
+        </p>
+
+        <button onclick="showPreviousPapers()">
+            View Question Papers
+        </button>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <i class="fas fa-folder-open"></i>
+
+        <h2>My Uploads</h2>
+
+        <p>
+            Track your notes and question papers.
+        </p>
+
+        <button onclick="viewUploads()">
+            View Uploads
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- UPLOAD NOTES FORM -->
+
+<section class="content-section" id="notesUploadSection">
+
+    <h2>
+        <i class="fas fa-cloud-upload-alt"></i>
+        Upload Study Notes
+    </h2>
+
+    <form id="notesUploadForm">
+
+        <div class="form-group">
+
+            <label>Notes Title</label>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Example: Unit 1 Notes"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Subject</label>
+
+            <select id="noteSubject" required>
+
+                <option value="">Select Subject</option>
+                <option value="C Programming">C Programming</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="English">English</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Select PDF</label>
+
+            <input
+                type="file"
+                id="noteFile"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <p class="form-note">
+                Only PDF files allowed. Maximum file size: 20 MB.
+            </p>
+
+        </div>
+
+        <button type="submit" id="notesUploadBtn">
+            <i class="fas fa-upload"></i>
+            Submit Notes
+        </button>
+
+        <p id="notesUploadMessage" class="message"></p>
+
+    </form>
+
+</section>
+
+
+<!-- UPLOAD QUESTION PAPERS FORM -->
+
+<section class="content-section" id="papersUploadSection">
+
+    <h2>
+        <i class="fas fa-file-pdf"></i>
+        Upload Question Paper
+    </h2>
+
+    <form id="papersUploadForm">
+
+        <div class="form-group">
+
+            <label>Question Paper Title</label>
+
+            <input
+                type="text"
+                id="paperTitle"
+                placeholder="Example: C Programming Mid Exam 2026"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Subject</label>
+
+            <select id="paperSubject" required>
+
+                <option value="">Select Subject</option>
+                <option value="C Programming">C Programming</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="English">English</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Select Question Paper PDF</label>
+
+            <input
+                type="file"
+                id="paperFile"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <p class="form-note">
+                Only PDF files allowed. Maximum file size: 20 MB.
+            </p>
+
+        </div>
+
+        <button type="submit" id="papersUploadBtn">
+            <i class="fas fa-upload"></i>
+            Submit Question Paper
+        </button>
+
+        <p id="papersUploadMessage" class="message"></p>
+
+    </form>
+
+</section>
+
+
+<!-- PREVIOUS QUESTION PAPERS -->
+
+<section class="content-section" id="previousPapersSection">
+
+    <h2>
+        <i class="fas fa-file-pdf"></i>
+        Previous Question Papers
+    </h2>
+
+    <input
+        type="search"
+        id="paperSearchInput"
+        class="paper-search"
+        placeholder="Search by paper title or subject..."
+        aria-label="Search question papers by title or subject"
+        autocomplete="off"
+    >
+
+    <div id="previousPapersContainer" aria-live="polite">
+        <p class="paper-message">Loading approved question papers...</p>
+    </div>
+
+</section>
+
+
+<!-- MY UPLOADS -->
+
+<section class="content-section" id="myUploadsSection">
+
+    <h2>
+        <i class="fas fa-folder-open"></i>
+        My Uploaded Materials
+    </h2>
+
+    <div id="myUploadsContainer">
+        <p>Your uploads will appear here.</p>
+    </div>
+
+</section>
+
+
+<footer>
+    © 2026 EduShare AI. All Rights Reserved.
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+// ==========================================
+// 1. SUPABASE CONNECTION
+// ==========================================
+
+const supabaseUrl =
+"https://bijhezzkkvwatmakcnfq.supabase.co";
+
+const supabaseKey =
+"sb_publishable_cJgLaumFHF-DdpkPm-xFjA_X0cYDC8-";
+
+const supabaseClient =
+window.supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+);
+
+const BUCKET_NAME = "notes-pdfs";
+
+let currentStudent = null;
+
+
+// ==========================================
+// 2. CHECK STUDENT LOGIN
+// ==========================================
+
+async function checkStudent() {
+
+    const { data, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+
+        window.location.replace("login.html?role=student");
+
+        return false;
+    }
+
+    currentStudent = data.session.user;
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("role")
+            .eq("id", currentStudent.id)
+            .single();
+
+    if (
+        profileError ||
+        !profile ||
+        profile.role !== "student"
+    ) {
+
+        alert("Student access only.");
+
+        await supabaseClient.auth.signOut();
+
+        window.location.replace("intex.html");
+
+        return false;
+    }
+
+    return true;
+}
+
+
+// ==========================================
+// 3. SHOW UPLOAD FORM
+// ==========================================
+
+function showUploadForm(type) {
+
+    document.getElementById("notesUploadSection").style.display = "none";
+
+    document.getElementById("papersUploadSection").style.display = "none";
+
+    document.getElementById("previousPapersSection").style.display = "none";
+
+    document.getElementById("myUploadsSection").style.display = "none";
+
+    let section;
+
+    if (type === "papers") {
+        section = document.getElementById("papersUploadSection");
+    } else {
+        section = document.getElementById("notesUploadSection");
+    }
+
+    section.style.display = "block";
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+// ==========================================
+// 4. COMMON PDF UPLOAD FUNCTION
+// ==========================================
+
+async function uploadPDF(type, title, subject, file, message, uploadBtn) {
+
+    const allowed = await checkStudent();
+
+    if (!allowed) return;
+
+    if (!title || !subject || !file) {
+
+        message.textContent = "Please fill all fields.";
+
+        return;
+    }
+
+    if (
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")
+    ) {
+
+        message.textContent = "Only PDF files are allowed.";
+
+        return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+
+        message.textContent = "PDF size must be less than 20 MB.";
+
+        return;
+    }
+
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = "Uploading...";
+
+    message.style.color = "#fbbf24";
+    message.textContent = "Please wait. Your PDF is uploading...";
+
+    let uploadedPath = null;
+
+    try {
+
+        const safeFileName =
+            file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+        const filePath =
+            currentStudent.id + "/" +
+            type + "/" +
+            Date.now() + "_" + safeFileName;
+
+        // UPLOAD PDF TO STORAGE
+
+        const { data: storageData, error: storageError } =
+            await supabaseClient.storage
+                .from(BUCKET_NAME)
+                .upload(filePath, file, {
+                    cacheControl: "3600",
+                    upsert: false,
+                    contentType: "application/pdf"
+                });
+
+        if (storageError) {
+            throw storageError;
+        }
+
+        uploadedPath = storageData.path;
+
+        // GET PUBLIC URL
+
+        const { data: publicData } =
+            supabaseClient.storage
+                .from(BUCKET_NAME)
+                .getPublicUrl(filePath);
+
+        const pdfUrl = publicData.publicUrl;
+
+        // SELECT DATABASE TABLE
+
+        const tableName =
+            type === "papers" ? "question_papers" : "notes";
+
+        // INSERT RECORD
+
+        const { error: databaseError } =
+            await supabaseClient
+                .from(tableName)
+                .insert({
+
+                    title: title,
+                    subject: subject,
+                    pdf_url: pdfUrl,
+                    storage_path: filePath,
+                    uploaded_by: currentStudent.id,
+                    status: "pending"
+
+                });
+
+        if (databaseError) {
+            throw databaseError;
+        }
+
+        message.style.color = "#4ade80";
+
+        message.textContent =
+            type === "papers"
+            ? "Question Paper uploaded successfully! Waiting for Admin Approval."
+            : "Notes uploaded successfully! Waiting for Admin Approval.";
+
+        if (type === "papers") {
+            document.getElementById("papersUploadForm").reset();
+        } else {
+            document.getElementById("notesUploadForm").reset();
+        }
+
+        await viewUploads();
+
+    } catch (error) {
+
+        console.error("PDF Upload Error:", error);
+
+        if (uploadedPath) {
+
+            const { error: removeError } =
+                await supabaseClient.storage
+                    .from(BUCKET_NAME)
+                    .remove([uploadedPath]);
+
+            if (removeError) {
+                console.error("Storage cleanup error:", removeError);
+            }
+
+        }
+
+        message.style.color = "#f87171";
+
+        message.textContent =
+            "Upload failed: " + error.message;
+
+    } finally {
+
+        uploadBtn.disabled = false;
+
+        uploadBtn.innerHTML =
+            type === "papers"
+            ? '<i class="fas fa-upload"></i> Submit Question Paper'
+            : '<i class="fas fa-upload"></i> Submit Notes';
+
+    }
+
+}
+
+
+// ==========================================
+// 5. NOTES FORM SUBMIT
+// ==========================================
+
+document.getElementById("notesUploadForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const title =
+        document.getElementById("noteTitle").value.trim();
+
+    const subject =
+        document.getElementById("noteSubject").value;
+
+    const file =
+        document.getElementById("noteFile").files[0];
+
+    await uploadPDF(
+        "notes",
+        title,
+        subject,
+        file,
+        document.getElementById("notesUploadMessage"),
+        document.getElementById("notesUploadBtn")
+    );
+
+});
+
+
+// ==========================================
+// 6. QUESTION PAPERS FORM SUBMIT
+// ==========================================
+
+document.getElementById("papersUploadForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const title =
+        document.getElementById("paperTitle").value.trim();
+
+    const subject =
+        document.getElementById("paperSubject").value;
+
+    const file =
+        document.getElementById("paperFile").files[0];
+
+    await uploadPDF(
+        "papers",
+        title,
+        subject,
+        file,
+        document.getElementById("papersUploadMessage"),
+        document.getElementById("papersUploadBtn")
+    );
+
+});
+
+
+// ==========================================
+// 7. PREVIOUS QUESTION PAPERS
+// ==========================================
+
+let approvedQuestionPapers = [];
+
+function showPreviousPapers() {
+
+    document.getElementById("notesUploadSection").style.display = "none";
+    document.getElementById("papersUploadSection").style.display = "none";
+    document.getElementById("myUploadsSection").style.display = "none";
+
+    const section = document.getElementById("previousPapersSection");
+    section.style.display = "block";
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    loadPreviousPapers();
+}
+
+async function loadPreviousPapers() {
+
+    const container = document.getElementById("previousPapersContainer");
+    const searchInput = document.getElementById("paperSearchInput");
+
+    container.innerHTML =
+        '<p class="paper-message">Loading approved question papers...</p>';
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("question_papers")
+            .select("id,title,subject,pdf_url,status")
+            .eq("status", "approved");
+
+        if (error) {
+            throw error;
+        }
+
+        approvedQuestionPapers = data || [];
+        renderPreviousPapers(searchInput.value);
+
+    } catch (error) {
+
+        console.error("Question Papers Loading Error:", error);
+
+        container.textContent =
+            "Unable to load question papers: " + error.message;
+
+    }
+}
+
+function renderPreviousPapers(searchTerm = "") {
+
+    const container = document.getElementById("previousPapersContainer");
+    const filter = searchTerm.trim().toLowerCase();
+
+    const filteredPapers = approvedQuestionPapers.filter(paper => {
+
+        const title = (paper.title || "").toLowerCase();
+        const subject = (paper.subject || "").toLowerCase();
+
+        return title.includes(filter) || subject.includes(filter);
+
+    });
+
+    container.innerHTML = "";
+
+    if (approvedQuestionPapers.length === 0) {
+
+        container.innerHTML =
+            '<p class="paper-message">No approved question papers available.</p>';
+
+        return;
+    }
+
+    if (filteredPapers.length === 0) {
+
+        container.innerHTML =
+            '<p class="paper-message">No question papers match your search.</p>';
+
+        return;
+    }
+
+    filteredPapers.forEach(paper => {
+
+        const card = document.createElement("div");
+        card.className = "note-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = paper.title || "Untitled Question Paper";
+
+        const subject = document.createElement("p");
+        subject.textContent = "Subject: " + (paper.subject || "Not specified");
+
+        const actions = document.createElement("div");
+        actions.className = "paper-actions";
+
+        if (paper.pdf_url) {
+
+            const previewButton = document.createElement("button");
+            previewButton.type = "button";
+            previewButton.textContent = "Preview PDF";
+            previewButton.addEventListener("click", () => {
+                previewQuestionPaper(paper.pdf_url);
+            });
+
+            const downloadButton = document.createElement("button");
+            downloadButton.type = "button";
+            downloadButton.className = "download-btn";
+            downloadButton.textContent = "Download PDF";
+            downloadButton.addEventListener("click", () => {
+                downloadQuestionPaper(paper.pdf_url, paper.title);
+            });
+
+            actions.append(previewButton, downloadButton);
+
+        } else {
+
+            const unavailable = document.createElement("p");
+            unavailable.className = "paper-message";
+            unavailable.textContent = "PDF link is not available for this paper.";
+            actions.appendChild(unavailable);
+
+        }
+
+        card.append(heading, subject, actions);
+        container.appendChild(card);
+
+    });
+}
+
+function previewQuestionPaper(url) {
+
+    if (!url) {
+        alert("PDF URL not available.");
+        return;
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
+async function downloadQuestionPaper(url, title) {
+
+    if (!url) {
+        alert("PDF URL not available.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("PDF download failed.");
+        }
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = (title || "question-paper")
+            .replace(/[^a-z0-9_-]/gi, "_") + ".pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(blobUrl);
+
+    } catch (error) {
+
+        console.error("Question Paper Download Error:", error);
+
+        // Fallback: open the public PDF URL if browser download is blocked.
+        window.open(url, "_blank", "noopener,noreferrer");
+
+    }
+}
+
+document.getElementById("paperSearchInput")
+    .addEventListener("input", function() {
+        renderPreviousPapers(this.value);
+    });
+
+
+// ==========================================
+// 8. MY UPLOADS
+// ==========================================
+
+async function viewUploads() {
+
+    const allowed = await checkStudent();
+
+    if (!allowed) return;
+
+    document.getElementById("notesUploadSection").style.display = "none";
+    document.getElementById("papersUploadSection").style.display = "none";
+    document.getElementById("previousPapersSection").style.display = "none";
+
+    const section =
+        document.getElementById("myUploadsSection");
+
+    const container =
+        document.getElementById("myUploadsContainer");
+
+    section.style.display = "block";
+
+    container.innerHTML =
+        "<p>Loading your uploads...</p>";
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    try {
+
+        const [notesResult, papersResult] = await Promise.all([
+
+            supabaseClient
+                .from("notes")
+                .select("id,title,subject,pdf_url,status")
+                .eq("uploaded_by", currentStudent.id),
+
+            supabaseClient
+                .from("question_papers")
+                .select("id,title,subject,pdf_url,status")
+                .eq("uploaded_by", currentStudent.id)
+
+        ]);
+
+        if (notesResult.error) {
+            throw notesResult.error;
+        }
+
+        if (papersResult.error) {
+            throw papersResult.error;
+        }
+
+        container.innerHTML = "";
+
+        const allUploads = [
+
+            ...(notesResult.data || []).map(item => ({
+                ...item,
+                uploadType: "Study Note"
+            })),
+
+            ...(papersResult.data || []).map(item => ({
+                ...item,
+                uploadType: "Question Paper"
+            }))
+
+        ];
+
+        if (allUploads.length === 0) {
+
+            container.innerHTML =
+                "<p>You have not uploaded any materials yet.</p>";
+
+            return;
+        }
+
+        allUploads.forEach(item => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "note-card";
+
+            const heading =
+                document.createElement("h3");
+
+            heading.textContent = item.title || "Untitled PDF";
+
+            const type =
+                document.createElement("p");
+
+            type.textContent = "Type: " + item.uploadType;
+
+            const subject =
+                document.createElement("p");
+
+            subject.textContent =
+                "Subject: " + (item.subject || "General");
+
+            const status =
+                document.createElement("p");
+
+            if (item.status === "approved") {
+
+                status.className = "approved";
+                status.textContent = "Status: Approved";
+
+            } else {
+
+                status.className = "pending";
+                status.textContent = "Status: Pending Approval";
+
+            }
+
+            card.append(
+                heading,
+                type,
+                subject,
+                status
+            );
+
+            if (item.pdf_url) {
+
+                const preview =
+                    document.createElement("a");
+
+                preview.href = item.pdf_url;
+                preview.target = "_blank";
+                preview.rel = "noopener";
+                preview.textContent = "Preview PDF";
+
+                card.appendChild(preview);
+
+            }
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("My Uploads Error:", error);
+
+        container.textContent =
+            "Unable to load uploads: " + error.message;
+
+    }
+
+}
+
+
+// ==========================================
+// 9. LOGOUT
+// ==========================================
+
+async function logoutStudent() {
+
+    const { error } =
+        await supabaseClient.auth.signOut();
+
+    if (error) {
+
+        alert(error.message);
+        return;
+    }
+
+    currentStudent = null;
+
+    window.location.replace("intex.html");
+
+}
+
+
+// ==========================================
+// 10. INITIALIZE
+// ==========================================
+
+window.addEventListener("load", async function() {
+
+    await checkStudent();
+
+});
+
+
+// ==========================================
+// 11. HTML FUNCTION CONNECTIONS
+// ==========================================
+
+window.logoutStudent = logoutStudent;
+window.showUploadForm = showUploadForm;
+window.viewUploads = viewUploads;
+window.showPreviousPapers = showPreviousPapers;
+
+</script>
+
+</body>
+</html>
